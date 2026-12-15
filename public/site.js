@@ -117,7 +117,7 @@
   function say(msg){ toast.textContent=msg; toast.hidden=false; clearTimeout(tt); tt=setTimeout(function(){toast.hidden=true},3200); }
   document.querySelectorAll("[data-toast]").forEach(function(el){ el.addEventListener("click",function(e){ e.preventDefault(); say(el.dataset.toast); }); });
   document.querySelectorAll(".copy").forEach(function(b){ b.addEventListener("click",function(){ var v=b.dataset.copy;
-    try{ navigator.clipboard.writeText(v).then(function(){b.textContent="Copied"},function(){say("UEI: "+v)}); }catch(e){ say("UEI: "+v); } }); });
+    try{ navigator.clipboard.writeText(v).then(function(){b.textContent="Copied"},function(){say((b.dataset.label||"UEI")+": "+v)}); }catch(e){ say((b.dataset.label||"UEI")+": "+v); } }); });
   document.querySelectorAll(".filters button").forEach(function(b){ b.addEventListener("click",function(){
     document.querySelectorAll(".filters button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
     var f=b.dataset.f, rows=document.querySelectorAll("#pplist .work"); rows.forEach(function(c){c.classList.add("fade")}); setTimeout(function(){ rows.forEach(function(c){ c.hidden=!(f==="all"||c.dataset.c.split(" ").indexOf(f)>=0); c.classList.add("in"); requestAnimationFrame(function(){c.classList.remove("fade")}); }); },reduce?0:220); }); });
