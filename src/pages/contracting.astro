@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 const pdf = '/phoenix-io-capability-statement.pdf';
 const hasPdf = fs.existsSync(new URL('../../public' + pdf, import.meta.url));
 ---
-<Base title={'Contracting'} description={'Phoenix I/O company data for contracting officers: UEI, CAGE, NAICS codes, size status, capability statement and point of contact.'} page="contracting">
+<Base title={'Contracting'} description={'Phoenix I/O company data for contracting officers: UEI, CAGE, DUNS, NAICS codes, size status, capability statement and point of contact.'} page="contracting">
 <section class="page" id="p-contracting" data-title="Contracting">
   <div class="pagehead"><div class="wrap"><span class="label">Contracting</span><h1>Verify us in one place.</h1><p class="lede">Company data, NAICS codes and how to buy. Current as of October 2026.</p></div></div>
   <section class="section">
@@ -12,8 +12,9 @@ const hasPdf = fs.existsSync(new URL('../../public' + pdf, import.meta.url));
       <div class="stackL">
         <div class="tablebox"><table><caption>Company data</caption><tbody>
           <tr><th scope="row">Legal name</th><td>Phoenix I/O LLC</td></tr>
-          <tr><th scope="row">UEI</th><td class="mono">G2VAY6MY6515<button class="copy" data-copy="G2VAY6MY6515" aria-label="Copy UEI">Copy</button></td></tr>
+          <tr><th scope="row">UEI</th><td class="mono">G2VAY6MY6515<button class="copy" data-copy="G2VAY6MY6515" data-label="UEI" aria-label="Copy UEI">Copy</button></td></tr>
           <tr><th scope="row">CAGE</th><td class="mono">262J4</td></tr>
+          <tr><th scope="row">DUNS</th><td class="mono">04-018-2705<button class="copy" data-copy="040182705" data-label="DUNS" aria-label="Copy DUNS">Copy</button></td></tr>
           <tr><th scope="row">SAM registration</th><td>Active (expiration date shown here)</td></tr>
           <tr><th scope="row">Business size</th><td>Small Business</td></tr>
           <tr><th scope="row">Socioeconomic status</th><td>None claimed</td></tr>
